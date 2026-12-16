@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*
 # Created on Wed Jan 20 11:36:55 2021
-# @VERSION=1.6
+# @VERSION=1.6.1
 # @VIEWNAME=P21-Importskript
 # @MIMETYPE=zip
 # @ID=p21
@@ -863,7 +863,7 @@ class DatabaseExtractor(DatabaseConnection, ABC):
             if df.empty:
               df = pd.DataFrame(chunk)
             else:
-              df = df.append(chunk, ignore_index=True)
+              df = pd.concat([df, pd.DataFrame(chunk)], ignore_index=True)
           if df.empty:
             raise ValueError("No entries for database query was found")
           df.columns = result.keys()
